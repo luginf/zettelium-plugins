@@ -51,7 +51,7 @@ Nothing in `tools/` has to be copied: only the files of `plugins/` are plugins.
 
 Opens "New note" pre-filled from the current note name: from `maison.bricolage.plomberie` it
 proposes `maison.bricolage.plomberie01`, with `plomberie01` selected so typing replaces it. The
-note is created next to the current one. Desktop only for now.
+note is created next to the current one. Works on desktop, Android and web.
 
 ## Installation
 

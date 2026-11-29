@@ -72,7 +72,7 @@ contrat). Voir "Architecture livrée" plus bas pour le détail par plateforme.
   locale, "Voir également :", `#tag`, `%EOF`), curseur sur le premier item. Sortie vérifiée sous
   Node, pas essayé dans l'appli.
 
-## Note dérivée (2026-11-28, desktop seulement)
+## Note dérivée (desktop 2026-11-28, Android et web 2026-11-29)
 
 - `action` reçoit un 6e paramètre `noteName` : nom de la note courante, sans extension.
 - Nouveau résultat `{newNote: {name, selectStart}}` : ouvre "Nouvelle note" avec `name` (sans

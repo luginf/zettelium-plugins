@@ -1,5 +1,5 @@
 // Crée une note dérivée de la note courante : "maison.bricolage.plomberie" propose
-// "maison.bricolage.plomberie01", avec "plomberie01" sélectionné. Desktop seulement.
+// "maison.bricolage.plomberie01", avec "plomberie01" sélectionné.
 var Plugin = {
     name: { en: "New derived note", fr: "Créer une note dérivée" },
     description: {
