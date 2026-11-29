@@ -1,0 +1,252 @@
+<style>
+html,body{margin:0;padding:0;background:#f3efe7;color:#222;font-family:sans-serif}
+#app{max-width:560px;margin:0 auto;padding:8px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+button{font:inherit;font-size:14px;padding:7px 11px;border:1px solid #8a7a60;border-radius:6px;background:#fff;color:#222;cursor:pointer}
+button.on{background:#6b4f2a;border-color:#6b4f2a;color:#fff}
+button:disabled{opacity:.4}
+#status{font-size:16px;font-weight:bold;min-height:20px;text-align:center}
+#panel{display:flex;flex-direction:column;gap:8px;align-items:center}
+#wrap{position:relative;width:100%}
+#board{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#promo{position:absolute;left:0;right:0;top:38%;display:none;justify-content:center;gap:6px}
+#promo button{width:20%;max-width:90px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#promo svg{display:block;width:100%;height:auto}
+.white{fill:#fdfdfb;stroke:#26221d;--line:#26221d}
+.black{fill:#3a342e;stroke:#0e0c0a;--line:#e9e2d6}
+@media (orientation:landscape) and (min-height:200px){
+  #app{max-width:none;flex-direction:row;justify-content:center;align-items:flex-start}
+  #panel{width:210px;flex:none}
+  #wrap{width:calc(100vh - 16px);max-width:calc(100% - 218px)}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="p1" viewBox="0 0 45 45">
+      <g stroke-width="1.5" stroke-linejoin="round">
+        <path d="M11 40h23v-4c0-2-2-3-4-3H15c-2 0-4 1-4 3z"/>
+        <path d="M15.5 33c1-6 4-9 4.5-14h5c.5 5 3.500 8 4.500 14z"/>
+        <path d="M16.500 19.500c0-1.500 2.500-2.500 6-2.500s6 1 6 2.500-2.500 2-6 2-6-.5-6-2z"/>
+        <circle cx="22.500" cy="11.500" r="6"/>
+      </g>
+    </symbol>
+    <symbol id="p2" viewBox="0 0 45 45">
+      <g stroke-width="1.5" stroke-linejoin="round">
+        <path d="M11 40h24v-5H11z"/>
+        <path d="M14 35c0-7 7-9 8-15-3 2-5 4-9 4l-2 3-4-3c1-5 6-8 8-12l1-6 5 4c9 0 15 8 13 25z"/>
+        <circle cx="18" cy="15" r="1.300" style="fill:var(--line);stroke:none"/>
+        <path d="M25 10c6 4 8 12 6 22" style="fill:none;stroke:var(--line)"/>
+      </g>
+    </symbol>
+    <symbol id="p3" viewBox="0 0 45 45">
+      <g stroke-width="1.5" stroke-linejoin="round">
+        <path d="M9 40c4-3 9-1 13.500-4 4.500 3 9.500 1 13.500 4z"/>
+        <path d="M15 34.500h15l-2-6H17z"/>
+        <path d="M22.500 8c-6 5-9 10-9 14.500 0 3 2 5 3.500 6h11c1.500-1 3.500-3 3.500-6 0-4.500-3-9.500-9-14.500z"/>
+        <circle cx="22.500" cy="6" r="2.500"/>
+        <path d="M25.500 14l-6 8.500" style="fill:none;stroke:var(--line);stroke-width:2"/>
+      </g>
+    </symbol>
+    <symbol id="p4" viewBox="0 0 45 45">
+      <g stroke-width="1.5" stroke-linejoin="round">
+        <path d="M9 40h27v-5H9z"/>
+        <path d="M13 35l1.500-18h16L32 35z"/>
+        <path d="M11 17V7h5.500v4h3.500V7h5v4h3.500V7H34v10z"/>
+        <path d="M14 31h17" style="fill:none;stroke:var(--line)"/>
+      </g>
+    </symbol>
+    <symbol id="p5" viewBox="0 0 45 45">
+      <g stroke-width="1.5" stroke-linejoin="round">
+        <path d="M11 40h23v-5H11z"/>
+        <path d="M13 35L8 14l8 11 1.500-15 5 14 5-14L29 25l8-11-5 21z"/>
+        <circle cx="8" cy="12" r="2.800"/>
+        <circle cx="17.500" cy="8" r="2.800"/>
+        <circle cx="27.500" cy="8" r="2.800"/>
+        <circle cx="37" cy="12" r="2.800"/>
+        <path d="M14 31c5-2 12-2 17 0" style="fill:none;stroke:var(--line)"/>
+      </g>
+    </symbol>
+    <symbol id="p6" viewBox="0 0 45 45">
+      <g stroke-width="1.5" stroke-linejoin="round">
+        <path d="M11 40h23v-5H11z"/>
+        <path d="M12.500 35C5 28 6 19 13 18c5-.5 8 2.500 9.500 6 1.500-3.500 4.500-6.500 9.500-6 7 1 8 10 .5 17z"/>
+        <path d="M20.500 24V12h-5V8h5V3h4v5h5v4h-5v12z"/>
+        <path d="M13 31c5-2 14-2 19 0" style="fill:none;stroke:var(--line)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<div id="app">
+ <div id="panel">
+  <div class="row" id="levels"></div>
+  <div class="row">
+    <button id="side"></button>
+    <button id="undo"></button>
+    <button id="new"></button>
+  </div>
+  <div id="status"></div>
+ </div>
+  <div id="wrap">
+    <svg id="board" viewBox="0 0 800 800"></svg>
+    <div id="promo"></div>
+  </div>
+</div>
+<script>
+/*ENGINE*/
+(function () {
+    var TEXT = {
+        fr: { levels: ["Débutant", "Facile", "Moyen", "Difficile"], white: "Je joue les blancs", black: "Je joue les noirs",
+            undo: "Annuler le coup", fresh: "Nouvelle partie", your: "À vous de jouer", think: "Réflexion...", check: "Échec ! ",
+            win: "Échec et mat : vous gagnez !", loss: "Échec et mat : vous perdez.", stalemate: "Pat : partie nulle.",
+            fifty: "Nulle (50 coups).", repetition: "Nulle (position répétée).", material: "Nulle (matériel insuffisant)." },
+        en: { levels: ["Beginner", "Easy", "Medium", "Hard"], white: "I play White", black: "I play Black",
+            undo: "Take back", fresh: "New game", your: "Your turn", think: "Thinking...", check: "Check! ",
+            win: "Checkmate: you win!", loss: "Checkmate: you lose.", stalemate: "Stalemate: draw.",
+            fifty: "Draw (50 moves).", repetition: "Draw (repetition).", material: "Draw (insufficient material)." },
+        es: { levels: ["Principiante", "Fácil", "Medio", "Difícil"], white: "Juego con blancas", black: "Juego con negras",
+            undo: "Deshacer jugada", fresh: "Nueva partida", your: "Te toca", think: "Pensando...", check: "¡Jaque! ",
+            win: "Jaque mate: ¡ganas!", loss: "Jaque mate: pierdes.", stalemate: "Ahogado: tablas.",
+            fifty: "Tablas (50 jugadas).", repetition: "Tablas (repetición).", material: "Tablas (material insuficiente)." },
+        de: { levels: ["Anfänger", "Leicht", "Mittel", "Schwer"], white: "Ich spiele Weiß", black: "Ich spiele Schwarz",
+            undo: "Zug zurück", fresh: "Neue Partie", your: "Du bist am Zug", think: "Ich überlege...", check: "Schach! ",
+            win: "Schachmatt: du gewinnst!", loss: "Schachmatt: du verlierst.", stalemate: "Patt: remis.",
+            fifty: "Remis (50 Züge).", repetition: "Remis (Wiederholung).", material: "Remis (zu wenig Material)." }
+    };
+    var T = TEXT["__LANG__"] || TEXT.en;
+    var board = document.getElementById("board"), promo = document.getElementById("promo");
+    var level = 1, human = 1, state, history, played, selected, last, thinking, timer = 0;
+
+    function el(id) { return document.getElementById(id); }
+
+    // Case 0x88 -> coin supérieur gauche à l'écran, plateau retourné quand on joue les noirs.
+    function xy(sq) {
+        var file = sq & 7, rank = sq >> 4;
+        return human === 1 ? [file * 100, (7 - rank) * 100] : [(7 - file) * 100, rank * 100];
+    }
+
+    function movesFrom(sq) { return Chess.legal(state).filter(function (m) { return m.from === sq; }); }
+
+    function draw() {
+        var out = "", sq, targets = {}, over = Chess.result(state, history);
+        if (selected >= 0) movesFrom(selected).forEach(function (m) { targets[m.to] = true; });
+        var checked = Chess.inCheck(state, state.turn);
+        for (sq = 0; sq < 120; sq++) {
+            if (sq & 0x88) continue;
+            var p = xy(sq), x = p[0], y = p[1], piece = state.b[sq];
+            var dark = ((sq & 7) + (sq >> 4)) % 2 === 0;
+            var rect = '<rect x="' + x + '" y="' + y + '" width="100" height="100" data-sq="' + sq + '" fill="';
+            out += rect + (dark ? "#a97c50" : "#eed9b6") + '"/>';
+            if (sq === selected) out += rect + "#3f8f3f" + '" opacity=".6"/>';
+            else if (last && (sq === last.from || sq === last.to)) out += rect + "#e8d433" + '" opacity=".45"/>';
+            if (checked && piece === state.turn * 6) out += rect + "#d4302a" + '" opacity=".6"/>';
+            if (piece) {
+                out += '<use href="#p' + Math.abs(piece) + '" x="' + (x + 5) + '" y="' + (y + 5) + '" width="90" height="90" class="' +
+                    (piece > 0 ? "white" : "black") + '" data-sq="' + sq + '"/>';
+            }
+            if (targets[sq]) {
+                out += '<circle cx="' + (x + 50) + '" cy="' + (y + 50) + '" r="' + (piece ? 46 : 14) + '" data-sq="' + sq + '" ' +
+                    (piece ? 'fill="none" stroke="#2c6e2c" stroke-width="7"' : 'fill="#2c6e2c"') + ' opacity=".65"/>';
+            }
+        }
+        for (var i = 0; i < 8; i++) {
+            var file = "abcdefgh".charAt(human === 1 ? i : 7 - i), rank = human === 1 ? 8 - i : i + 1;
+            out += '<text x="' + (i * 100 + 97) + '" y="796" font-size="18" text-anchor="end" fill="#3a2a18" pointer-events="none">' + file + "</text>";
+            out += '<text x="3" y="' + (i * 100 + 19) + '" font-size="18" fill="#3a2a18" pointer-events="none">' + rank + "</text>";
+        }
+        board.innerHTML = out;
+        var status;
+        if (over === "mate") status = state.turn === human ? T.loss : T.win;
+        else if (over) status = T[over];
+        else status = (checked ? T.check : "") + (thinking ? T.think : T.your);
+        el("status").textContent = status;
+        el("undo").disabled = played.length < (human === 1 ? 1 : 2);
+        el("side").textContent = human === 1 ? T.white : T.black;
+        var buttons = el("levels").children;
+        for (var j = 0; j < buttons.length; j++) buttons[j].className = j === level ? "on" : "";
+    }
+
+    function apply(m) {
+        played.push({ move: m, undo: Chess.make(state, m) });
+        history.push(Chess.key(state));
+        last = m;
+        selected = -1;
+    }
+
+    // L'ordinateur joue après un court délai, pour que le coup du joueur s'affiche d'abord.
+    function reply() {
+        if (state.turn === human || Chess.result(state, history)) { draw(); return; }
+        thinking = true;
+        draw();
+        timer = setTimeout(function () {
+            var m = Chess.bestMove(state, level, history);
+            thinking = false;
+            if (m) apply(m);
+            draw();
+        }, 150);
+    }
+
+    function stop() { clearTimeout(timer); thinking = false; promo.style.display = "none"; }
+
+    function fresh() {
+        stop();
+        state = Chess.start();
+        history = [Chess.key(state)];
+        played = [];
+        selected = -1;
+        last = null;
+        reply();
+    }
+
+    // Revient à la position précédant le dernier coup du joueur.
+    function takeBack() {
+        stop();
+        while (played.length) {
+            var step = played.pop();
+            history.pop();
+            Chess.unmake(state, step.move, step.undo);
+            if (state.turn === human) break;
+        }
+        last = played.length ? played[played.length - 1].move : null;
+        selected = -1;
+        reply();
+    }
+
+    function choosePromotion(moves) {
+        promo.innerHTML = "";
+        moves.forEach(function (m) {
+            var b = document.createElement("button");
+            b.innerHTML = '<svg viewBox="0 0 45 45"><use href="#p' + m.promo + '" class="' + (human === 1 ? "white" : "black") + '"/></svg>';
+            b.onclick = function () { promo.style.display = "none"; apply(m); reply(); };
+            promo.appendChild(b);
+        });
+        promo.style.display = "flex";
+    }
+
+    board.addEventListener("click", function (e) {
+        var attr = e.target.getAttribute && e.target.getAttribute("data-sq");
+        if (attr === null || thinking || state.turn !== human || Chess.result(state, history)) return;
+        var sq = +attr;
+        promo.style.display = "none";
+        if (selected >= 0) {
+            var moves = movesFrom(selected).filter(function (m) { return m.to === sq; });
+            if (moves.length > 1) { choosePromotion(moves); return; }
+            if (moves.length === 1) { apply(moves[0]); reply(); return; }
+        }
+        selected = state.b[sq] * human > 0 && sq !== selected ? sq : -1;
+        draw();
+    });
+
+    T.levels.forEach(function (name, i) {
+        var b = document.createElement("button");
+        b.textContent = name;
+        b.onclick = function () { level = i; draw(); };
+        el("levels").appendChild(b);
+    });
+    el("new").textContent = T.fresh;
+    el("undo").textContent = T.undo;
+    el("new").onclick = fresh;
+    el("undo").onclick = takeBack;
+    el("side").onclick = function () { human = -human; fresh(); };
+    fresh();
+})();
+</script>

@@ -484,3 +484,11 @@ Ocarina 12 trous (2026-10-11) : les deux petits trous touchent à peine le grand
 - `Plugin.clipboardFallback: true` : si la sélection est vide, l'hôte la remplace par le contenu du presse-papiers avant d'appeler `action`. Détecté par regex sur le source (`PluginHost.usesClipboard` en Android/desktop, `/clipboardFallback\s*:\s*true/` en web), donc à écrire littéralement. Utilisé par `barcodes.js` (message « Sélectionnez du texte ou copiez-le d'abord. »). Web : `navigator.clipboard.readText()` (permission navigateur) ; desktop : `java.awt.Toolkit` ; Android : `ClipboardManager`.
 - Menu ⋮ de la note (Android, desktop, web) : ordre « Greffons », puis « Chiffrer/Déchiffrer la note », puis « Créer une sauvegarde ». Tcl n'a pas ce menu.
 - Desktop : ouvrir le menu ⋮ ou la boîte Greffons faisait replier la sélection du `BasicTextField` (perte de focus). `EditorScreen.kt` ignore ce repli (`editorFocused`, `collapsedFrom`) et rétablit la sélection à la perte de focus. Repli détecté si le curseur retombe n'importe où dans l'ancienne sélection (pas seulement à sa fin, sinon la sélection de haut en bas se perdait). Compilé, non vérifié à l'écran.
+
+## Greffon d'échecs (2026-11-29)
+
+`plugins/chess.js` est GÉNÉRÉ : modifier `tools/chess.template.html` (page, pièces SVG) ou `tools/chess-engine.js` (règles, recherche), puis `python3 tools/build-chess.py` ; `node tools/test-chess.js` (perft) après toute modification du moteur. Quatre niveaux, rien n'est sauvegardé. La CSP des hôtes interdit les Workers : la recherche tourne sur le thread de la page, avec une limite de temps. Android l'affiche en superposition, desktop dans le navigateur système.
+
+## Recherche en ligne
+
+Android et desktop listent les `.js` de `plugins/` sur GitHub (`luginf/zettelium-plugins`, branche par défaut) : un greffon n'apparaît qu'une fois poussé. `Plugin.description` (chaîne ou `{en, fr, ...}`) est affichée ; le script est évalué dans le bac à sable pour la lire. Web : pas porté.
