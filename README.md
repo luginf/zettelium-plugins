@@ -7,6 +7,12 @@ labels are bilingual (English by default, French when the app is set to French).
 The full contract (choices, selection, display, localized texts) is described in
 [`CLAUDE.md`](CLAUDE.md) (in French).
 
+## Zettelium
+
+- [Zettelium for Android](https://github.com/luginf/zettelium-android)
+- [Zettelium Desktop](https://github.com/luginf/zettelium-desktop) (Linux, Windows)
+- [Zettelium Web](https://github.com/luginf/zettelium-web) ([try it online](https://luginf.github.io/zettelium-web/zettelium.html))
+
 ## Example plugins
 
 ### `plugins/barcodes.js` - Barcodes / Code-barres
