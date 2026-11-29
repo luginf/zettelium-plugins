@@ -492,3 +492,11 @@ Ocarina 12 trous (2026-10-11) : les deux petits trous touchent à peine le grand
 ## Recherche en ligne
 
 Android et desktop listent les `.js` de `plugins/` sur GitHub (`luginf/zettelium-plugins`, branche par défaut) : un greffon n'apparaît qu'une fois poussé. `Plugin.description` (chaîne ou `{en, fr, ...}`) est affichée ; le script est évalué dans le bac à sable pour la lire. Web : pas porté.
+
+## Renommage d'images (2026-11-29)
+
+- Résultat `{renameImages: "note" | "id" | "free"}` : le greffon ne fait que demander. L'hôte prend les
+  images citées dans la note et présentes dans le dépôt, calcule les noms (`base.NN.ext`), demande le nom
+  libre au besoin, affiche la liste à confirmer, renomme sans jamais écraser et met à jour les liens de
+  toutes les notes. Un greffon ne choisit ni les fichiers ni les noms (greffons tiers installables en ligne).
+- Exemple : `plugins/rename-images.js`. Android, desktop, web.
