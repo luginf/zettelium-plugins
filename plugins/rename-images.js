@@ -1,6 +1,7 @@
 // Zettelium: rename every image of the current note. The plugin only asks; the app builds the
 // names, asks the user for each image, renames the files and updates the links. Needs a Zettelium with image support.
 var Plugin = {
+    version: "2026-11-29",
     name: { en: "Rename images", fr: "Renommer les images", es: "Renombrar imágenes", de: "Bilder umbenennen" },
     description: {
         en: "Renames all the images of the note (note name, note ID or free name, plus a number) and updates the links.",

@@ -1,5 +1,6 @@
 // Zettelium pomodoro plugin: work / break cycles shown in the editor while you write.
 var Plugin = {
+    version: "2026-12-03",
     name: { en: "Pomodoro", fr: "Pomodoro", es: "Pomodoro", de: "Pomodoro" },
     description: {
         en: "Starts a pomodoro timer in the editor: 4 work periods separated by short breaks, then a long break, repeated. Click the timer to pause it, the cross to stop it.",

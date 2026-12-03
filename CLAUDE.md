@@ -521,3 +521,15 @@ Android et desktop listent les `.js` de `plugins/` sur GitHub (`luginf/zettelium
   (bac à sable réel, pause, fin, arrêt). Non vérifié : le son (aucune sortie audio ici), Android sur
   téléphone (compilé et tests JVM seulement), QuickJS.
 - Android : pas de notification si l'appli est en arrière-plan ; le bip sonne si le processus vit encore.
+
+## Version et mise à jour (2026-12-03)
+
+- Chaque greffon porte `version: "AAAA-MM-JJ"` (première propriété de `Plugin`), lu par une simple
+  regex sur le texte, sans exécuter le script (`PluginVersion` Android/desktop,
+  `PluginCatalog.version` web). **Monter la date à chaque changement publié.**
+- Liste en ligne : absent = "Installer" ; fichier identique (fins de ligne normalisées) =
+  "Installé" ; sinon "Mettre à jour" (confirmation, le fichier local est écrasé), SAUF si les deux
+  copies ont une date et que celle en ligne n'est pas plus récente (copie modifiée à la main).
+  Sans date d'un côté : la différence de contenu suffit.
+- Corbeille dans la boîte de gestion (éditeur et réglages) : retire le fichier et oublie ses
+  réglages (désactivé, ordre, couleur).

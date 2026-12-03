@@ -11,6 +11,7 @@
 // Usage: select an ABC tune (or put the cursor inside a tune: a block that starts with an
 // "X:" line and ends at the first blank line or code fence), then run the plugin.
 var Plugin = {
+    version: "2026-11-28",
     name: { en: "ABC music", fr: "Partition ABC" },
     description: {
         en: "Shows the ABC notation tune at the cursor (or the selection) as a score and plays it.",

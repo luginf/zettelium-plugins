@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" alt="Zettelium" width="128"></p>
+
 # Zettelium Plugins
 
 JavaScript plugins for Zettelium (Android, web, desktop). A plugin is a single `.js` file: copy
@@ -77,7 +79,8 @@ desktop 1.3.0 or later, current web); older versions report that the plugin fail
 
 Starts a pomodoro timer in the editor bar while you keep writing: 4 work periods separated by short
 breaks, then a long break, in a loop (25/5 with 15, 50/10 with 30, or 15/3 with 10 minutes). A beep
-marks each change. Click the timer to pause it, the cross to stop it. Needs a Zettelium version with
+marks each change. Click the timer to pause it, the cross to stop it. Right-click it (long press on
+Android) to insert the time shown at the cursor in the note. Needs a Zettelium version with
 plugin timers (December 2026 or later).
 
 ### `plugins/timer.js` - Stopwatch / timer / Chronomètre / minuteur
@@ -88,8 +91,13 @@ pomodoro.
 
 ## Installation
 
-On Android and desktop, the plugin list can also search this repository online and install
-from it (gear icon, then "Search for new plugins online").
+In all three versions, the plugin list can also search this repository online and install
+from it (gear icon, then "Search for new plugins online"; also in Settings > Plugins > "Manage
+plugins"). An installed plugin is never replaced on its own: when the published file differs,
+the online list offers "Update", with a confirmation. Each plugin carries a
+`version: "YYYY-MM-DD"` date: if both copies have one and the published date is not newer, the
+local copy is treated as edited by hand and no update is offered. Bump the date when publishing
+a change.
 
 Manual installation:
 
@@ -100,5 +108,5 @@ Manual installation:
 To share plugins across all repositories, designate a source repository in
 Settings > Plugins.
 
-On Android and web, the gear icon in the Plugins list lets you uncheck plugins to hide them
-without deleting them.
+The gear icon in the Plugins list lets you uncheck plugins to hide them without deleting them,
+reorder them, give them a color, or remove them (the bin deletes the file).

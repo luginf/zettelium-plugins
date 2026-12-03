@@ -1,5 +1,6 @@
 // Zettelium timer plugin: stopwatch or countdown shown in the editor while you write.
 var Plugin = {
+    version: "2026-12-03",
     name: { en: "Stopwatch / timer", fr: "Chronomètre / minuteur", es: "Cronómetro / temporizador", de: "Stoppuhr / Timer" },
     description: {
         en: "Starts a stopwatch or a countdown in the editor. To choose any duration, select it in the note first (for example 90, 1:30 (m:ss), 1h30, 45s) and pick \"Selected duration\". Click the timer to pause it, the cross to stop it.",

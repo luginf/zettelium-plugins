@@ -1,6 +1,7 @@
 // Crée une note dérivée de la note courante : "maison.bricolage.plomberie" propose
 // "maison.bricolage.plomberie01", avec "plomberie01" sélectionné.
 var Plugin = {
+    version: "2026-11-29",
     name: { en: "New derived note", fr: "Créer une note dérivée" },
     description: {
         en: "New note keeping the beginning of the current note name.",

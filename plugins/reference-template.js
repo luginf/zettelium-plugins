@@ -1,6 +1,7 @@
 // Greffon d'exemple (voir ../CLAUDE.md) - insère au curseur un modèle de note "Références"
 // avec un nouvel id Zettelkasten (idAAAAMMJJxHHMMSS, heure locale).
 var Plugin = {
+    version: "2026-11-28",
     name: { en: "References template", fr: "Modèle Références" },
     description: {
         en: "Inserts a References note template with a fresh Zettelkasten id at the cursor.",

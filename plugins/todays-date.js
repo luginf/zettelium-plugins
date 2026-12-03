@@ -1,6 +1,7 @@
 // Greffon d'exemple (voir ../CLAUDE.md) — insère un titre txt2tags à la date du jour
 // (ISO) au curseur. Marche tel quel sur Android et web.
 var Plugin = {
+    version: "2026-11-28",
     name: { en: "Today's date", fr: "Date du jour" },
     description: {
         en: "Inserts a heading with today's date (ISO format) at the cursor.",

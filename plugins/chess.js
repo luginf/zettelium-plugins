@@ -1,6 +1,7 @@
 // Zettelium chess plugin: play against the device, four levels, nothing is saved.
 // GENERATED FILE: edit tools/chess.template.html or tools/chess-engine.js, then run tools/build-chess.py.
 var Plugin = {
+    version: "2026-11-29",
     name: { en: "Chess", fr: "Échecs", es: "Ajedrez", de: "Schach" },
     description: {
         en: "Play chess against the computer or the phone, with four levels. The game is not saved.",

@@ -8,6 +8,7 @@
 // objet {en: "...", fr: "..."} (l'hôte prend la langue de l'application, sinon `en`) ; `action`
 // reçoit la langue en 5e paramètre pour ses propres messages.
 var Plugin = {
+    version: "2026-11-28",
     name: { en: "Barcodes", fr: "Code-barres" },
     description: {
         en: "Shows the selection as a QR code, a Code 128 or an EAN-13 barcode.",
