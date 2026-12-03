@@ -500,3 +500,24 @@ Android et desktop listent les `.js` de `plugins/` sur GitHub (`luginf/zettelium
   libre au besoin, affiche la liste à confirmer, renomme sans jamais écraser et met à jour les liens de
   toutes les notes. Un greffon ne choisit ni les fichiers ni les noms (greffons tiers installables en ligne).
 - Exemple : `plugins/rename-images.js`. Android, desktop, web.
+
+## Minuteur dans l'éditeur (2026-12-03)
+
+- Résultat `{timer: {title, phases: [{seconds, label}], repeat}}` : l'hôte affiche un minuteur dans
+  la barre de l'éditeur (pastille desktop/web, bande sous la barre Android) et on continue à écrire.
+  Sans phase = chronomètre ; une phase = compte à rebours ; `repeat` = phases en boucle (pomodoro).
+- Un seul minuteur à la fois, gardé en changeant de note (perdu à la fermeture de l'appli). Clic =
+  pause/reprise, croix = arrêt. Calculé depuis l'horloge, pas par tics : reste juste après une veille.
+- Changement de phase : bip (2 bips, 3 à la fin) et pastille mise en évidence 8 s ; un compte à
+  rebours fini reste sur « Terminé 0:00 » jusqu'à la croix.
+- Protocole Kotlin `C\n<repeat 0|1>\n<titre>\n<secondes>\t<libellé>...` (`PluginTimer.kt`, identique
+  Android/desktop, `parseTimerSpec`) ; web `kind: 'timer'` (`normalizeResult`/`sanitizeResult`,
+  `src/plugin-timer.js`). Au plus 100 phases de 100 h.
+- Exemples : `plugins/pomodoro.js` (25/5, 50/10, 15/3, pause longue après 4) et `plugins/timer.js`
+  (chronomètre, 1 min à 1 h, ou durée sélectionnée : `90` = minutes, `2:30` = m:ss, `1:02:03`, `1h30`,
+  `45s`, `10m30s`).
+- Vérifié : greffons sous Node et GraalJS (`PluginHostTest`), logique (`PluginTimerTest` JVM, tests web),
+  desktop sous Xvfb avec vrais clics (pastille, pause, 5 s jusqu'à « Terminé »), web dans Brave headless
+  (bac à sable réel, pause, fin, arrêt). Non vérifié : le son (aucune sortie audio ici), Android sur
+  téléphone (compilé et tests JVM seulement), QuickJS.
+- Android : pas de notification si l'appli est en arrière-plan ; le bip sonne si le processus vit encore.

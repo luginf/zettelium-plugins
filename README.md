@@ -73,6 +73,19 @@ followed by a number. The app asks for each image (Yes / No / All, All adding on
 confirmation), then updates the links in every note of the repository. Needs a Zettelium version with image support (Android 2026-11-29u or later,
 desktop 1.3.0 or later, current web); older versions report that the plugin failed.
 
+### `plugins/pomodoro.js` - Pomodoro
+
+Starts a pomodoro timer in the editor bar while you keep writing: 4 work periods separated by short
+breaks, then a long break, in a loop (25/5 with 15, 50/10 with 30, or 15/3 with 10 minutes). A beep
+marks each change. Click the timer to pause it, the cross to stop it. Needs a Zettelium version with
+plugin timers (December 2026 or later).
+
+### `plugins/timer.js` - Stopwatch / timer / Chronomètre / minuteur
+
+Starts a stopwatch or a countdown in the editor bar: 1 to 60 minutes, or any duration selected in
+the note first (`90` = minutes, `2:30`, `1:02:03`, `1h30`, `45s`, `10m30s`). Same controls as the
+pomodoro.
+
 ## Installation
 
 On Android and desktop, the plugin list can also search this repository online and install
