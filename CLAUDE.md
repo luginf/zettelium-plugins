@@ -82,6 +82,19 @@ contrat). Voir "Architecture livrée" plus bas pour le détail par plateforme.
 - Android et web ne connaissent ni l'un ni l'autre : `plugins/derived-note.js` y affiche un
   message "non pris en charge".
 
+## Greffons à la création de note (2026-12-21)
+
+- Gestionnaire de greffons (mode "gérer") : case "À la création" par greffon (réglage global, pas par
+  dépôt ; grisée si le greffon est désactivé). Stockage : desktop `template_plugins` (config.ini),
+  Android SharedPreferences `template_plugins`, web méta IndexedDB `templatePlugins` ; oublié au retrait du greffon.
+- À la création d'une note (navigateur ; desktop aussi recherche Ctrl+Maj+O et note dérivée), les greffons cochés
+  et actifs s'exécutent à la suite, dans l'ordre du gestionnaire, sur un texte vide (curseur = fin, `noteName` = nom
+  sans extension) ; seuls les résultats texte comptent. `{{cursor}}` règle la position initiale du curseur.
+  Code : desktop `ui/PluginManager.kt` (`newNoteTemplate`, `writeNewNote`), Android `plugin/NoteTemplate.kt`,
+  web `EditorPlugins.buildNewNoteTemplate`.
+- Vérifié : compilation desktop/Android, `make test` web + exécution réelle de `reference-template.js` via
+  `buildNewNoteTemplate` (Brave headless, curseur sur le 1er item). Non essayé à la main dans l'appli.
+
 ## Origine et contexte
 
 Demande initiale : un système de greffons "un peu comme le fait KOReader"
