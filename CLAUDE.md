@@ -82,18 +82,42 @@ contrat). Voir "Architecture livrée" plus bas pour le détail par plateforme.
 - Android et web ne connaissent ni l'un ni l'autre : `plugins/derived-note.js` y affiche un
   message "non pris en charge".
 
-## Greffons à la création de note (2026-12-21)
+## Listes de lancement et options (2026-12-22)
 
-- Gestionnaire de greffons (mode "gérer") : case "À la création" par greffon (réglage global, pas par
-  dépôt ; grisée si le greffon est désactivé). Stockage : desktop `template_plugins` (config.ini),
-  Android SharedPreferences `template_plugins`, web méta IndexedDB `templatePlugins` ; oublié au retrait du greffon.
-- À la création d'une note (navigateur ; desktop aussi recherche Ctrl+Maj+O et note dérivée), les greffons cochés
-  et actifs s'exécutent à la suite, dans l'ordre du gestionnaire, sur un texte vide (curseur = fin, `noteName` = nom
-  sans extension) ; seuls les résultats texte comptent. `{{cursor}}` règle la position initiale du curseur.
+Remplace la case "À la création" par greffon (2026-12-21).
+
+- Gestionnaire de greffons (mode "gérer") : deux entrées, "Au démarrage de l'app" et "À la création d'une
+  note". Chacune ouvre une liste ordonnée (ajouter, retirer, monter, descendre) ; l'ordre est indépendant de celui
+  du gestionnaire ; un greffon peut figurer dans les deux listes.
+- Stockage dans `zettelium.json` (clé `plugins`) du dépôt "maison" : le dépôt de greffons partagés s'il est
+  désigné, sinon le dépôt courant. Les autres clés du fichier sont conservées.
+  ```json
+  "plugins": {
+    "startup":  ["a.js"],
+    "onCreate": ["reference-template.js"],
+    "options":  {"reference-template.js": {"active": "markdown", "markdown": "# Réf\n{{id}}"}}
+  }
+  ```
+  Un greffon retiré est oublié des listes et des options. Les greffons désactivés sont ignorés.
+- À la création d'une note (navigateur ; desktop aussi recherche Ctrl+Maj+O et note dérivée) : les greffons de la
+  liste "onCreate" s'exécutent à la suite sur un texte vide (curseur = fin, `noteName` = nom sans extension) ;
+  seuls les résultats texte comptent. `{{cursor}}` règle la position initiale du curseur.
   Code : desktop `ui/PluginManager.kt` (`newNoteTemplate`, `writeNewNote`), Android `plugin/NoteTemplate.kt`,
   web `EditorPlugins.buildNewNoteTemplate`.
-- Vérifié : compilation desktop/Android, `make test` web + exécution réelle de `reference-template.js` via
-  `buildNewNoteTemplate` (Brave headless, curseur sur le 1er item). Non essayé à la main dans l'appli.
+- Au démarrage de l'appli : les greffons de la liste "startup" s'exécutent dans l'ordre, sans note (texte vide) ;
+  seuls message, image (`display`), page (`html`) et minuteur sont présentés, le texte est ignoré. Dépôt de base :
+  greffons partagés, sinon dernier dépôt ouvert (web : seulement si l'autorisation est déjà accordée).
+  Code : desktop `ui/StartupPlugins.kt`, Android `ui/StartupPlugins.kt`, web `EditorPlugins.runStartupPlugins`.
+- Options déclarées par le greffon (champs fixes) : `Plugin.options = [{key, label, type, default, choices}]`,
+  `type` = `text`, `longtext` (zone multiligne), `bool`, `choice` (`choices` = `[{id, label}]` ou ids simples) ;
+  `label` peut être `{en, fr}`. Le gestionnaire affiche un bouton "Options" qui ouvre un formulaire généré. L'action
+  reçoit les valeurs effectives (enregistrées, sinon `default`) dans un 7e paramètre :
+  `action(text, cursor, selection, choice, lang, noteName, options)`. Les anciens greffons restent compatibles.
+- Exemple : `plugins/reference-template.js` propose trois modèles (txt2tags, Markdown, autre) éditables et un
+  choix du modèle actif ; marqueurs `{{id}}` (nouvel id Zettelkasten) et `{{cursor}}`.
+- Vérifié : compilation + tests desktop (`PluginSettingsTest`), compilation Android, `make test` web + lecture des
+  options et exécution réelle de `reference-template.js` en navigateur headless. Non essayé à la main dans
+  l'interface des trois ports.
 
 ## Origine et contexte
 
