@@ -89,6 +89,13 @@ Starts a stopwatch or a countdown in the editor bar: 1 to 60 minutes, or any dur
 the note first (`90` = minutes, `2:30`, `1:02:03`, `1h30`, `45s`, `10m30s`). Same controls as the
 pomodoro.
 
+## Requiring a recent Zettelium
+
+A plugin that uses a feature added to the plugin contract after level 6 (December 2026) declares it with
+a literal number: `var Plugin = { api: 7, ... }`. A Zettelium that only knows a lower level does not run
+the plugin and asks the user to update Zettelium. Without `api`, the plugin runs as before. Versions
+released before this check ignore `api`.
+
 ## Installation
 
 In all three versions, the plugin list can also search this repository online and install

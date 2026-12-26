@@ -570,3 +570,20 @@ Android et desktop listent les `.js` de `plugins/` sur GitHub (`luginf/zettelium
   Sans date d'un côté : la différence de contenu suffit.
 - Corbeille dans la boîte de gestion (éditeur et réglages) : retire le fichier et oublie ses
   réglages (désactivé, ordre, couleur).
+
+## Niveau de contrat `api` (2026-12-26)
+
+Un greffon écrit pour un Zettelium plus récent échouait sans explication. Désormais il peut déclarer
+`api: N` (nombre écrit littéralement dans le fichier, lu par regex sans exécuter le script, comme `version`). Si
+`N` dépasse le niveau connu de l'appli, le greffon n'est PAS exécuté et l'appli demande de mettre Zettelium à
+jour ; la liste le signale, et la liste en ligne ne propose ni installation ni mise à jour (la copie locale
+qui marche est gardée).
+
+- Niveau actuel des trois ports : **6**. 1 = texte et curseur ; 2 = choix, sélection, langue, `message`,
+  `display`, `html` ; 3 = `noteName`, `newNote` ; 4 = `renameImages` ; 5 = `timer` ; 6 = `options`.
+- **À toute extension du contrat** : augmenter la constante dans les trois ports (`PluginApi.CURRENT` Android et
+  desktop, `API` dans `src/plugins.js`), compléter cette liste, et mettre `api: N` dans les greffons qui s'en
+  servent. Un greffon sans `api` est exécuté comme avant.
+- Inutile de déclarer 6 ou moins : toute appli qui lit `api` connaît déjà le niveau 6. Les greffons publiés
+  n'ont donc pas été modifiés. Les versions de Zettelium déjà distribuées ignorent `api` et ne peuvent pas
+  afficher le message.
