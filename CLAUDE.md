@@ -113,8 +113,8 @@ Remplace la case "À la création" par greffon (2026-12-21).
   `label` peut être `{en, fr}`. Le gestionnaire affiche un bouton "Options" qui ouvre un formulaire généré. L'action
   reçoit les valeurs effectives (enregistrées, sinon `default`) dans un 7e paramètre :
   `action(text, cursor, selection, choice, lang, noteName, options)`. Les anciens greffons restent compatibles.
-- Exemple : `plugins/reference-template.js` propose trois modèles (txt2tags, Markdown, autre) éditables et un
-  choix du modèle actif ; marqueurs `{{id}}` (nouvel id Zettelkasten) et `{{cursor}}`.
+- Exemple : `plugins/reference-template.js` propose trois modèles (txt2tags, Markdown, personnalisé) éditables et un
+  choix du modèle actif (`auto` par défaut : suit `markup`, voir le niveau 7) ; marqueurs `{{id}}` (nouvel id Zettelkasten) et `{{cursor}}`.
 - Vérifié : compilation + tests desktop (`PluginSettingsTest`), compilation Android, `make test` web + lecture des
   options et exécution réelle de `reference-template.js` en navigateur headless. Non essayé à la main dans
   l'interface des trois ports.
@@ -579,11 +579,16 @@ Un greffon écrit pour un Zettelium plus récent échouait sans explication. Dé
 jour ; la liste le signale, et la liste en ligne ne propose ni installation ni mise à jour (la copie locale
 qui marche est gardée).
 
-- Niveau actuel des trois ports : **6**. 1 = texte et curseur ; 2 = choix, sélection, langue, `message`,
-  `display`, `html` ; 3 = `noteName`, `newNote` ; 4 = `renameImages` ; 5 = `timer` ; 6 = `options`.
+- Niveau actuel des trois ports : **7**. 1 = texte et curseur ; 2 = choix, sélection, langue, `message`,
+  `display`, `html` ; 3 = `noteName`, `newNote` ; 4 = `renameImages` ; 5 = `timer` ; 6 = `options` ; 7 = `markup`.
 - **À toute extension du contrat** : augmenter la constante dans les trois ports (`PluginApi.CURRENT` Android et
   desktop, `API` dans `src/plugins.js`), compléter cette liste, et mettre `api: N` dans les greffons qui s'en
   servent. Un greffon sans `api` est exécuté comme avant.
+- `markup` (8e paramètre d'`action`, niveau 7) : balisage choisi dans les réglages de l'éditeur, `"txt2tags"`,
+  `"markdown"` ou `"custom"`. `reference-template.js` s'en sert SANS déclarer `api: 7` : sur un Zettelium plus
+  ancien il vaut `undefined` et le modèle txt2tags est inséré, comme avant.
+- Enregistrer les options garde celles que la version installée du greffon ne déclare pas (`withOptions`) :
+  une mise à jour ne fait perdre aucune valeur saisie. Retirer le greffon les efface toujours.
 - Inutile de déclarer 6 ou moins : toute appli qui lit `api` connaît déjà le niveau 6. Les greffons publiés
   n'ont donc pas été modifiés. Les versions de Zettelium déjà distribuées ignorent `api` et ne peuvent pas
   afficher le message.

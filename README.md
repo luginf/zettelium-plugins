@@ -42,6 +42,10 @@ Inserts at the cursor a "Références" note template (title, `%EOF` footer, `#ta
 list) with a fresh Zettelkasten id built from the current local time (`id20261015x224331` format),
 then puts the cursor on the first list item.
 
+By default the template follows the markup set in the editor (txt2tags or Markdown); older Zettelium
+versions always use txt2tags. The plugin options let you force one, edit both, or write a custom
+template. They are stored in `zettelium.json`, so updating the plugin keeps them; deleting it does not.
+
 ### `plugins/abc-music.js` - ABC music / Partition ABC
 
 Shows an [ABC notation](https://abcnotation.com/) tune as a score and plays it. Select the tune,
@@ -91,8 +95,8 @@ pomodoro.
 
 ## Requiring a recent Zettelium
 
-A plugin that uses a feature added to the plugin contract after level 6 (December 2026) declares it with
-a literal number: `var Plugin = { api: 7, ... }`. A Zettelium that only knows a lower level does not run
+A plugin that uses a feature added to the plugin contract after level 7 (December 2026) declares it with
+a literal number: `var Plugin = { api: 8, ... }`. A Zettelium that only knows a lower level does not run
 the plugin and asks the user to update Zettelium. Without `api`, the plugin runs as before. Versions
 released before this check ignore `api`.
 
